@@ -1,14 +1,16 @@
 // Screens: true-3D WebGL scene underneath, 2D HUD/cards composited on top.
-import {title,numbersWall,faultCard,missionCard,bottomHud,banner,rr} from './hud.js';
+// Four distinct judge shots: cover chase, cup select, starting grid, podium finish.
+import {title,numbersWall,faultCard,missionCard,bottomHud,banner,rr,itemPill,startLights,resultsCard} from './hud.js';
 import {TRACKS,RACERS} from './config.js';
 
 export function cover(scene,g,t,s){
-  scene.render({t,curve:.55,px:(s?.x||0)/60,lean:s?.lean||-.05,yaw:(s?.lean||0)*1.6,flame:.8});
+  scene.render({t,curve:.55,px:(s?.x||0)/60,lean:s?.lean||-.05,yaw:(s?.lean||0)*1.6,flame:.95});
   g.clearRect(0,0,1280,720);
-  title(g,'DRIFT · BOOST · OVERTAKE — 12 TRACKS, 8 RACERS, ONE CUP!');
+  title(g,'8 RACERS · 40 ITEMS · 12 TRACKS — ONE CUP!');
   numbersWall(g); faultCard(g); missionCard(g,2);
-  banner(g,'DRIFT BOOST +150','#7CFC00');
-  bottomHud(g,2,186,2);
+  banner(g,'DRIFT BOOST +150','#7CFC00',292);
+  itemPill(g);
+  bottomHud(g,2,196,2);
 }
 export function titleScreen(scene,g,t){
   scene.render({t,curve:-.3,px:0,lean:0,flame:.35});
@@ -28,24 +30,23 @@ export function titleScreen(scene,g,t){
     g.fillStyle='#10233f'; g.font='900 20px Arial'; g.textAlign='center'; g.fillText(String(i+1),x+58,642);
     g.font='900 18px Arial'; g.fillText(name,x+58,682); });
 }
-export function drift(scene,g,t,s){
-  scene.render({t,curve:-.9,px:.7,lean:-.2,yaw:-.5,flame:1});
+export function grid(scene,g,t){
+  scene.render({t,curve:.12,grid:true,eye:[0,13,21],ctr:[0,.5,-18],rivals:[]});
   g.clearRect(0,0,1280,720);
-  title(g,'HOLD THE DRIFT — RELEASE FOR TURBO!');
-  numbersWall(g); faultCard(g); missionCard(g,3);
-  for(let i=0;i<16;i++){ g.fillStyle=`rgba(255,255,255,${.5-i*.028})`;
-    g.beginPath(); g.arc(430-i*18,650-i*4,16+i*3.2,0,7); g.fill(); }
-  banner(g,'TURBO ×3  +300','#ff9e00');
-  bottomHud(g,3,201,2);
+  title(g,'STARTING GRID — 8 KARTS, LIGHTS OUT!');
+  numbersWall(g);
+  startLights(g);
+  banner(g,'3 · 2 · 1 · GO!','#3ddc84',392);
+  bottomHud(g,1,0,1);
 }
 export function finish(scene,g,t){
   scene.render({t,curve:.15,podium:true,eye:[0,5.2,17],ctr:[0,2.6,-6],rivals:[]});
   g.clearRect(0,0,1280,720);
   title(g,'PHOTO FINISH — CHAMPION OF THE COASTAL CUP!');
-  numbersWall(g);
+  numbersWall(g); resultsCard(g);
   const cols=['#ff4d6d','#ffcf00','#2ec4b6','#7b61ff','#fff'];
   for(let i=0;i<90;i++){ g.save(); g.translate((i*137)%1280,200+((i*89)%330)); g.rotate(i);
     g.fillStyle=cols[i%5]; g.fillRect(-8,-3,16,6); g.restore(); }
-  banner(g,'🏆 YOU WIN!  1:24.6','#ffcf00');
+  banner(g,'YOU WIN!','#ffcf00',300);
   bottomHud(g,1,0,3);
 }

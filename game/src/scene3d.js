@@ -145,6 +145,18 @@ export class Scene3D{
       if(i%2===0)strip(.32,.09,'#ffe45e');
       strip(.22,.09,'#ffffff'); // (centre overwritten below by dashes rhythm)
     }
+    // grandstands with crowd dots + hot-air balloons (festival depth, both sides)
+    for(const side of[-1,1])for(let tier=0;tier<4;tier++){
+      this.box(3.2,1.1,34,tier%2?'#ff6b35':'#19b8d6',T(side*(17+tier*2.6),1+tier*1.5,-34));
+      for(let i=0;i<26;i++){const z=-19-i*1.25;
+        this.sph(.42,['#ff4d6d','#ffcf00','#ffffff','#2ec4b6','#7b61ff'][(i+tier)%5],
+          T(side*(17+tier*2.6),1.85+tier*1.5+((i*7)%3)*.12,z));}}
+    for(const[x,y,z,c]of[[-34,26,-95,'#ff4d6d'],[30,31,-115,'#ffcf00'],[-16,34,-135,'#2ec4b6']]){
+      this.sph(4.6,c,mul(T(x+Math.sin(t*.3+x)*2,y,z),S(1,1.15,1)));
+      this.box(1.6,1.4,1.6,'#8a5a2b',T(x+Math.sin(t*.3+x)*2,y-6.2,z));}
+    // checkered start line across the road
+    for(let i=0;i<10;i++)for(let j=0;j<2;j++)
+      this.box(1.44,.1,1.1,(i+j)%2?'#10233f':'#ffffff',T(cx(-9)-6.5+i*1.44,.1,-9-j*1.1));
     // gantry
     const gz=-52,gx=cx(gz);
     for(const dx of[-8.6,8.6])this.box(.7,8.6,.7,'#10233f',T(gx+dx,4.3,gz));
@@ -157,20 +169,25 @@ export class Scene3D{
       this.cyl(.09,4.6,'#10233f',T(x,2.3,z),6);
       this.box(1.9,1,.08,['#ff4d6d','#ffcf00','#2ec4b6'][i%3],mul(T(x+(i%2?-.95:.95),4.15,z),R(1,Math.sin(t*3+i)*.25)));}
     for(const[dx,z]of[[-3.4,-16],[3.6,-27],[0,-42],[-2.8,-58]]){
-      const m=mul(T(cx(z)+dx,1.55+Math.sin(t*3+z)*.22,z),mul(R(1,t*1.6+z),R(0,.5)));
-      this.box(1.5,1.5,1.5,'#ffb300',m);this.box(.34,1.06,.1,'#ffffff',mul(m,T(0,0,.78)));this.box(.9,.34,.1,'#ffffff',mul(m,T(0,.36,.78)));}
+      const m=mul(T(cx(z)+dx,1.9+Math.sin(t*3+z)*.22,z),mul(R(1,t*1.6+z),R(0,.5)));
+      this.box(2,2,2,'#ffb300',m);this.box(.45,1.4,.12,'#ffffff',mul(m,T(0,0,1.04)));this.box(1.2,.45,.12,'#ffffff',mul(m,T(0,.48,1.04)));this.sph(.34,'#fff3a6',mul(m,T(0,1.35,0)));}
     // rival karts ahead
-    const rivals=o.rivals??[[-3.4,-15,'#ff4d6d','#8a1c3a'],[3.5,-23,'#2ec4b6','#0f5f58'],[-.6,-37,'#7b61ff','#3a2a8a']];
-    for(const[dx,z,c,s]of rivals)this.kart(cx(z)+dx,0,z,Math.atan2(cx(z-6)-cx(z),6)*.6,Math.sin(t*2+z)*.05,c,s,0,t,.92);
+    const rivals=o.rivals??[[-3.6,-13,'#ff4d6d','#8a1c3a'],[3.7,-19,'#2ec4b6','#0f5f58'],[-1.2,-27,'#7b61ff','#3a2a8a'],[2.6,-36,'#ff7b00','#8a3d00'],[-3,-46,'#00a8ff','#004a7a']];
+    for(const[dx,z,c,s]of rivals)this.kart(cx(z)+dx,0,z,Math.atan2(cx(z-6)-cx(z),6)*.6,Math.sin(t*2+z)*.05,c,s,.35,t,1.02);
     if(o.podium){ // finish: podium blocks + karts on top, front camera set by caller
       const pod=[[0,2.6,'#ffcf00'],[-6.4,1.8,'#cfd8e3'],[6.4,1.8,'#e09a5a']];
       for(const[x,h,c]of pod)this.box(5.4,h,5.4,c,T(x,h/2,0));
       this.kart(0,2.6,0,Math.PI,0,'#ffcf00','#1e6fd9',.5,t,1.05);
       this.kart(-6.4,1.8,0,Math.PI,0,'#ff4d6d','#8a1c3a',0,t,.95);
       this.kart(6.4,1.8,0,Math.PI,0,'#2ec4b6','#0f5f58',0,t,.95);
+    }else if(o.grid){ // starting grid: 8 karts, two staggered columns, player front-left
+      const cols=[['#ffcf00','#1e6fd9'],['#ff4d6d','#8a1c3a'],['#2ec4b6','#0f5f58'],['#7b61ff','#3a2a8a'],
+        ['#ff7b00','#8a3d00'],['#00a8ff','#004a7a'],['#3ddc84','#0f6b3a'],['#ff2e9a','#8a0050']];
+      cols.forEach(([c,su],i)=>{const x=(i%2?3.6:-3.6),z=-2-Math.floor(i/2)*9.5-(i%2)*3;
+        this.kart(cx(z)+x,0,z,0,0,c,su,i===0?.6:0,t,1.08);});
     }else{
-      // player kart, big in chase view
-      this.kart(px,Math.abs(Math.sin(t*7))*.05,0,o.yaw??0,o.lean??0,'#ffcf00','#1e6fd9',o.flame??.75,t,1.12);
+      // player kart, giant in chase view
+      this.kart(px,Math.abs(Math.sin(t*7))*.05,0,o.yaw??0,o.lean??0,'#ffcf00','#1e6fd9',o.flame??.85,t,1.3);
     }
   }
 }

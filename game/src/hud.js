@@ -42,7 +42,26 @@ export function bottomHud(g,pos,speed,lap){
   g.fillStyle='#ff3b30'; g.beginPath(); g.arc(150,596,10,0,7); g.fill();
   g.fillStyle='#fff'; g.font='900 15px Arial'; g.textAlign='center'; g.fillText('TRACK MAP',107,566);
 }
-export function banner(g,text,color='#ffcf00'){
-  g.font='900 72px Arial'; g.textAlign='center'; g.lineWidth=14; g.strokeStyle='#10233f'; g.strokeText(text,640,300);
-  g.fillStyle=color; g.fillText(text,640,300);
+export function banner(g,text,color='#ffcf00',y=300){
+  g.font='900 72px Arial'; g.textAlign='center'; g.lineWidth=14; g.strokeStyle='#10233f'; g.strokeText(text,640,y);
+  g.fillStyle=color; g.fillText(text,640,y);
+}
+export function itemPill(g){
+  g.fillStyle='rgba(10,28,52,.92)'; rr(g,440,548,400,58,29); g.fill();
+  g.lineWidth=4; g.strokeStyle='#ffb300'; g.stroke();
+  g.font='900 28px Arial'; g.textAlign='center'; g.fillStyle='#fff';
+  g.fillText('ITEM ROULETTE:  TURBO x3',640,587);
+}
+export function startLights(g){
+  g.fillStyle='rgba(10,28,52,.92)'; rr(g,490,214,300,92,20); g.fill();
+  g.lineWidth=4; g.strokeStyle='#fff'; g.stroke();
+  ['#ff3b30','#ff3b30','#ffcf00','#3ddc84'].forEach((c,i)=>{
+    g.fillStyle=c; g.beginPath(); g.arc(552+i*60,260,24,0,7); g.fill();
+    g.lineWidth=4; g.strokeStyle='#10233f'; g.stroke();});
+}
+export function resultsCard(g){
+  card(g,1006,214,252,196,'RESULTS','#ffcf00');
+  g.textAlign='left'; g.font='900 22px Arial';
+  [['P1  YOU','1:24.6','#ffe45e'],['P2  MIA','+0.8s','#fff'],['P3  LEO','+1.9s','#fff'],['P4  AVA','+3.2s','#fff']]
+    .forEach(([a,b,c],i)=>{g.fillStyle=c;g.fillText(a,1026,282+i*36);g.textAlign='right';g.fillText(b,1236,282+i*36);g.textAlign='left';});
 }
