@@ -1,4 +1,4 @@
-import {rr} from './kart.js';
+export function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);}
 export function title(g,sub){
   g.textAlign='center';
   g.font='900 64px Arial'; g.lineWidth=12; g.strokeStyle='#10233f'; g.strokeText('TURBO KART GRAND PRIX',640,74);
