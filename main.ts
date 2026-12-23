@@ -1,5 +1,5 @@
-// Turbo Kart Grand Prix entry: bright pseudo-3D kart racer, giant kart in chase view,
-// coastal track with depth, drift boost, item boxes, rival racers, fault/decision cards.
+// Turbo Kart Grand Prix entry: bright true-3D WebGL kart racer, giant kart in chase view,
+// perspective coastal track with depth, drift boost, item boxes, rival racers, fault cards.
 // game/ is plain static files a desktop browser loads offline; this program copies game/
 // and screenshots/ to /output and writes /output/dossier.json with the vendored library.
 // Serve locally with `node serve.ts`, then open http://localhost:8080.
@@ -30,4 +30,4 @@ try {
   if (e instanceof DossierError) { console.error(e.message); process.exit(1); }
   throw e;
 }
-console.log('Turbo Kart dossier written to', out);
+console.log('Turbo Kart 3D dossier written to', out);
